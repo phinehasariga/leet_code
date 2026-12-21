@@ -1,17 +1,22 @@
 class Solution {
     public int climbStairs(int n) {
-        if(n == 1){
+
+        int[] dp = new int[n+1];
+        return solve(n,dp);
+    }
+    private int solve(int n, int[] dp){
+
+        if(n == 0){
             return 1;
         }
-        
-        int a = 1;
-        int b = 2;
-
-        for(int i=3;i<=n;i++){
-            int temp = a+b;
-            a = b;
-            b = temp;
+        if(n < 0){
+            return 0;
         }
-        return b;
+        
+        if(dp[n] != 0){
+            return dp[n];
+        }
+        dp[n] = solve(n-1,dp) + solve(n-2,dp);
+        return dp[n];
     }
 }
